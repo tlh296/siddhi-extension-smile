@@ -1,0 +1,43 @@
+{
+  "name": "matlab-m_extreme",                        ## 算法名称
+  "source": "MATLAB",                                      ## 算法来源，用于后面做结果转换的类型区分
+  "methodName": "m_extreme",                       ## 方法名称
+  "className": "com.omron.gc.matlab.dataPreprocess.DataPreprocess",    ##类名称
+  "jarFileName":"matlab-datapreprocess-1.0.0-SNAPSHOT.jar",                  ##jar包名称
+  "returnType": "Object[]",                                ##方法返回结果类型
+  "extension":{                                                  ## extension类型信息
+  "extensionName":"algoFunction",
+  "extensionType":"Function"
+
+},
+"parameters": [                                              ## 参数信息
+{
+"name": "arg0",                                      ## 参数名称
+"type": "int",                                           ## 方法的参数类型
+"index": 0,                                              ## 参数位置索引
+"invokeType": "int",                                ## 调用时类型
+"defaultValue": "1"                                 ## 默认值，此处定义的为String类型的值，使用时需要按照invokeType的类型进行转换
+},
+{
+"name": "arg1",                                        ## 参数名称
+"type": "Object[]",		           ## 方法的参数类型
+"index": 1,                                               ## 参数位置索引
+"invokeType": "double[]",                        ## 调用时的类型
+"defaultValue": ""                                   ## 默认值，如没有，则为空
+}
+],
+"outputs": [                                                     ## 输出结果信息
+{
+"name": "result1",                                    ## 结果属性名称
+"type": "int[]",                                          ## 结果类型
+"index": 0,                                               ## 位置索引
+"resultIndex": 0                                       ## 取值的结果索引，如果 returnType 为数组类型，则使用此参数进行取值
+},
+{
+"name": "result2",
+"type": "String",
+"index": 1,
+"resultIndex": 0                                      ## 取值的结果索引，如果 returnType 不为数组类型，则此参数无意义
+}
+]
+}

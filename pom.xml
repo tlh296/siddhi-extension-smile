@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ ~ Copyright (c) 2016, WSO2 Inc. (http://www.wso2.org) All Rights Reserved.
+ ~
+ ~ WSO2 Inc. licenses this file to you under the Apache License,
+ ~ Version 2.0 (the "License"); you may not use this file except
+ ~ in compliance with the License.
+ ~ You may obtain a copy of the License at
+ ~
+ ~    http://www.apache.org/licenses/LICENSE-2.0
+ ~
+ ~ Unless required by applicable law or agreed to in writing,
+ ~ software distributed under the License is distributed on an
+ ~ "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ ~ KIND, either express or implied.  See the License for the
+ ~ specific language governing permissions and limitations
+ ~ under the License.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+   
+    <parent>
+        <groupId>com.omron.gc</groupId>
+        <artifactId>omron-parent</artifactId>
+        <version>2.0.5</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.omron.gc.siddhi.extension.smile</groupId>
+    <artifactId>omron-siddhi-extension-smile-parent</artifactId>
+    <version>1.0.0</version>
+    <name>Omron Siddhi Extension - smile Parent</name>
+    <packaging>pom</packaging>
+
+    <modules>
+         <module>components/com.omron.gc.siddhi.extension.smile</module>
+        <module>features/omron-siddhi-extension-smile-feature</module>
+    </modules>
+
+    <properties>
+        <omron.siddhi.extension.smile.version>1.0.0</omron.siddhi.extension.smile.version>
+        <omron.siddhi.extension.smile.version.range>[1.0.0, 2.0.0)</omron.siddhi.extension.smile.version.range>
+        <javax.annotation.version.range>[1.2, 2)</javax.annotation.version.range>
+        <jakarta.ws.ra.version>2.1.6</jakarta.ws.ra.version>
+        <jakarta.ws.ra.version.range>[2.0, 3.0)</jakarta.ws.ra.version.range>
+        <jakarta.persistence.api.version>2.2.3</jakarta.persistence.api.version>
+        <jakarta.persistence.api.version.range>[2.0, 3.0)</jakarta.persistence.api.version.range>
+        <osgi.version>6.0.0</osgi.version>
+        <osgi.version.range>[6.0, 7.0)</osgi.version.range>
+        <jackson.version>2.14.0</jackson.version>
+        <jackson.version.range>[2.0, 3.0)</jackson.version.range>
+        <apach.jpa.version>2.7.3</apach.jpa.version>
+        <apach.jpa.version.range>[2.0, 3.0)</apach.jpa.version.range>
+        <siddhi.version>5.1.25</siddhi.version>
+        <siddhi.bundle.version>5.1.25</siddhi.bundle.version>
+        <siddhi.version.range>[5.0.0, 6.0.0)</siddhi.version.range>
+        <omron.siddhi.configuration.version>2.0.0-SNAPSHOT</omron.siddhi.configuration.version>
+        <smile.version>3.1.1</smile.version>   
+        <testng.version>7.1.0</testng.version>     
+    </properties>
+
+</project>

@@ -1,0 +1,8 @@
+{"data": 
+    {
+        "className": "smile.feature.extraction.PCA",
+        "fullMethodName": "smile.feature.extraction.PCA fit(double[][],String[])",
+        "jarFileType": "java",
+        "methodName": "fit"
+    }
+}

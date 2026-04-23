@@ -1,0 +1,111 @@
+-- ============================================================================
+-- Siddhi Application: PCA Field Extraction Example
+-- Description: Demonstrates how to use smile:execute and smile:fieldExtractor
+--              to perform PCA analysis and extract specific fields from results
+-- ============================================================================
+
+@App:name('PCAFieldExtractionExample')
+@App:description('Example showing PCA execution and field extraction')
+
+-- ============================================================================
+-- Stream Definitions
+-- ============================================================================
+
+-- Input stream: Raw sensor data with multiple features
+define stream SensorDataStream (
+    sensorId string, 
+    timestamp long, 
+    feature1 double, 
+    feature2 double, 
+    feature3 double
+);
+
+-- Output stream: PCA analysis results with extracted fields
+define stream PCAAnalysisStream (
+    sensorId string,
+    timestamp long,
+    variance object,      -- Principal component variances (eigenvalues)
+    center object,        -- Data center (mean vector)
+    loadings object       -- Variable loadings matrix (eigenvectors)
+);
+
+-- Output stream: Simplified results (only variance)
+define stream PCASimplifiedStream (
+    sensorId string,
+    timestamp long,
+    variance object
+);
+
+-- ============================================================================
+-- Query 1: Full PCA Analysis with Multiple Field Extraction
+-- ============================================================================
+-- This query:
+-- 1. Collects features into an array
+-- 2. Executes PCA algorithm using smile:execute
+-- 3. Extracts variance, center, and loadings fields using smile:fieldExtractor
+-- 4. Outputs all extracted fields
+
+@info(name = 'FullPCAAnalysis')
+from SensorDataStream#smile:execute(
+    'PCA.json', 
+    [feature1, feature2, feature3]
+)#smile:fieldExtractor(
+    result, 
+    'variance', 
+    'center', 
+    'loadings'
+)
+select 
+    sensorId, 
+    timestamp, 
+    variance, 
+    center, 
+    loadings
+insert into PCAAnalysisStream;
+
+-- ============================================================================
+-- Query 2: Simplified PCA - Only Extract Variance
+-- ============================================================================
+-- This query only extracts the variance field for simpler downstream processing
+
+@info(name = 'SimplifiedPCA')
+from SensorDataStream#smile:execute(
+    'PCA.json', 
+    [feature1, feature2, feature3]
+)#smile:fieldExtractor(
+    result, 
+    'variance'
+)
+select 
+    sensorId, 
+    timestamp, 
+    variance
+insert into PCASimplifiedStream;
+
+-- ============================================================================
+-- Query 3: Downstream Processing - Convert Variance to String for Logging
+-- ============================================================================
+-- Example of using the extracted fields in further processing
+
+@info(name = 'ProcessVarianceResults')
+from PCASimplifiedStream[variance != null]
+select 
+    sensorId,
+    timestamp,
+    convert(variance, 'string') as varianceStr,
+    'PCA analysis completed' as status
+insert into LogStream;
+
+-- ============================================================================
+-- Usage Notes:
+-- ============================================================================
+-- 1. The 'result' field is automatically created by smile:execute
+-- 2. Field names must match the actual field/getter names in the Java class
+-- 3. For PCA, available fields are:
+--    - variance: double[] - Principal component variances
+--    - center: double[] - Data mean vector
+--    - loadings: Matrix - Eigenvector matrix
+--    - varianceProportion: double[] - Variance proportions
+--    - cumulativeVarianceProportion: double[] - Cumulative variance proportions
+-- 4. Nested field access is supported: e.g., 'model.pca.variance'
+-- 5. Output attribute names replace dots with underscores

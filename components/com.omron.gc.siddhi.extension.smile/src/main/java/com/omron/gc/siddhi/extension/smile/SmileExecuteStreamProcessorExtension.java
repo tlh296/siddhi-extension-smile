@@ -50,7 +50,7 @@ import javax.print.DocFlavor.STRING;
  * - Clean output handling
  */
 @Extension(
-        name = "algorithm",
+        name = "execute",
         namespace = "smile",
         description = "Executes Smile algorithms based on JSON configuration. " +
                 "Simplifies algorithm invocation with automatic type conversion and method matching.",
@@ -84,22 +84,22 @@ import javax.print.DocFlavor.STRING;
         examples = {
                 @Example(
                         syntax = "define stream InputStream (configPath string, data string);\n" +
-                                "from InputStream#smile:algorithm(configPath, data)\n" +
+                                "from InputStream#smile:execute(configPath, data)\n" +
                                 "select result\n" +
                                 "insert into OutputStream;",
                         description = "Execute a Smile algorithm with configuration from JSON file."
                 ),
                 @Example(
-                        syntax = "from InputStream#smile:algorithm('PCA.json', '[[1.0, 2.0], [3.0, 4.0]]')\n" +
+                        syntax = "from InputStream#smile:execute('PCA.json', '[[1.0, 2.0], [3.0, 4.0]]')\n" +
                                 "select result\n" +
                                 "insert into OutputStream;",
                         description = "Execute PCA algorithm with 2D array input."
                 )
         }
 )
-public class SmileAlgorithmExtension extends StreamProcessor<SmileAlgorithmExtension.ExtensionState> {
+public class SmileExecuteStreamProcessorExtension extends StreamProcessor<SmileExecuteStreamProcessorExtension.ExtensionState> {
 
-    private static final Logger logger = LoggerFactory.getLogger(SmileAlgorithmExtension.class);
+    private static final Logger logger = LoggerFactory.getLogger(SmileExecuteStreamProcessorExtension.class);
     private static final Gson gson = new Gson();
     
     private List<Attribute> returnAttributes;

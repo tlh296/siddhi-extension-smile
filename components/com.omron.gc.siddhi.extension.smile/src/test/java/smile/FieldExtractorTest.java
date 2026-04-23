@@ -40,7 +40,7 @@ public class FieldExtractorTest {
         String siddhiApp = "" +
                 "define stream InputStream (data string); \n" +
                 "@info(name = 'pca-query') \n" +
-                "from InputStream#smile:execute(\"\"\"E:\\git\\omron-siddhi-extension-smile\\components\\com.omron.gc.siddhi.extension.smile\\src\\test\\resources\\PCA.json\"\"\", data) \n" +
+                "from InputStream#smile:execute(\"\"\"PCA.json\"\"\", data) \n" +
                 "#smile:fieldExtractor(pca, 'mu', 'proportion', 'eigvectors') \n" +
                 "select mu, proportion, eigvectors \n" +
                 "insert into OutputStream;";

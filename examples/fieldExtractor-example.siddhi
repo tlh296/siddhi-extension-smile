@@ -1,0 +1,10 @@
+@App:name('fieldExtractor-example')
+@App:description('This app demonstrates how to extract fields from a JSON object using the Smile extension.')
+
+
+define stream InputStream (value string);
+
+@info(name = 'field-extraction-query')
+from InputStream#smile:execute("PCA.json",value)#smile:fieldExtractor(result, 'mu', 'proportion', 'eigvectors')
+select result
+insert into OutputStream;

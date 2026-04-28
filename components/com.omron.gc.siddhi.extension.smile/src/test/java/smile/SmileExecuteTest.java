@@ -25,8 +25,8 @@ import org.testng.annotations.Test;
  * Date 2021/12/12 12:58
  * @Version 1.0
  **/
-public class SmileTest {
-    private static Logger logger = LoggerFactory.getLogger(SmileTest.class);
+public class SmileExecuteTest {
+    private static Logger logger = LoggerFactory.getLogger(SmileExecuteTest.class);
     private Gson gson = new Gson();
     private AtomicInteger eventCount = new AtomicInteger(0);
     private long waitTime = 5000;

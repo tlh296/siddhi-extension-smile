@@ -1,0 +1,10 @@
+@App:name('smile-excute-example')
+@App:description('This app demonstrates how to execute a smile model.')
+
+
+define stream InputStream (value string);
+
+@info(name = 'pca-query')
+from InputStream#smile:execute("PCA.json",value)
+select result
+insert into OutputStream;

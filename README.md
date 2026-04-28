@@ -8,7 +8,7 @@ Omron Siddhi Extension for SMILE Algorithm Integration
 
 1. **smile:execute** - 执行 SMILE 算法（如 PCA、聚类等）
 2. **smile:fieldExtractor** - 从算法结果对象中提取指定字段
-3. **smile:modelPredict** - 调用模型对象的预测/转换方法 ⭐ NEW
+3. **smile:modelPredict** - 调用模型对象的预测/转换方法 
 
 
 **主要特性：**
@@ -24,8 +24,9 @@ Omron Siddhi Extension for SMILE Algorithm Integration
 
 **快速示例：**
 
-### 字段提取
-``siddhi
+### 算法执行 + 字段提取
+```
+siddhi
     define stream InputStream (data string);
     @info(name = 'pca-query')
     from InputStream#smile:execute("PCA.json", data)#smile:fieldExtractor(pca, 'mu', 'proportion', 'eigvectors') 
@@ -33,32 +34,26 @@ Omron Siddhi Extension for SMILE Algorithm Integration
     insert into OutputStream;
 ```
 
-### 模型预测 ⭐ NEW
+### 模型预测 
 
 ```siddhi
 -- 使用模型对象
-define stream InputStream (pcaModel object, newData double[]);
+define stream InputStream (Model object, newData String);
 @info(name = 'pca-transform')
-from InputStream#smile:modelPredict(pcaModel, 'apply', newData)
+from InputStream#smile:modelPredict(Model, 'score', newData)
 select predictedValue
 insert into OutputStream;
 
 -- 使用文件路径（自动缓存）
 define stream InputStream2 (newData string);
 @info(name = 'pca-from-file')
-from InputStream2#smile:modelPredict('/models/pca.model', 'apply', '[1.0, 2.0, 3.0]')
-select predictedValue
-insert into OutputStream;
-
--- 多参数调用
-define stream InputStream3 (param1 double, param2 int, param3 string);
-@info(name = 'multi-params')
-from InputStream3#smile:modelPredict(model, 'customMethod', param1, param2, param3)
+from InputStream2#smile:modelPredict('iforestTest.model', 'apply', '[1.0, 2.0, 3.0]')
 select predictedValue
 insert into OutputStream;
 ```
 
-## 项目结构
+
+### 项目结构
 
 ```
 omron-siddhi-extension-smile/

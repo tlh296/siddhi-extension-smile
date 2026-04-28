@@ -41,7 +41,7 @@ public class FieldExtractorTest {
                 "define stream InputStream (data string); \n" +
                 "@info(name = 'pca-query') \n" +
                 "from InputStream#smile:execute(\"\"\"PCA.json\"\"\", data) \n" +
-                "#smile:fieldExtractor(pca, 'mu', 'proportion', 'eigvectors') \n" +
+                "#smile:fieldExtractor(result, 'mu', 'proportion', 'eigvectors') \n" +
                 "select mu, proportion, eigvectors \n" +
                 "insert into OutputStream;";
         
